@@ -1,0 +1,2268 @@
+; PRUEBA ROR AI FILE
+; 28 JUN 2025
+
+(defconst chariot-archer 5)
+(defconst bowman 4)
+(defconst chariot 1370)
+(defconst elephant-archer 873)
+(defconst academy 103)
+(defconst stone-thrower-line -288)
+(defconst bowman-line -299)
+(defconst improved-bowman-line -298)
+(defconst overall-bowman-line -297)
+(defconst horse-archer-line -293)
+
+(defconst clubman-line -266)
+(defconst clubber-line -266)
+(defconst swordsman-line -294)
+
+(defconst elephant-line -292)
+(defconst chariot-line -291)
+(defconst hoplite-line -290)
+
+(defconst ballista-line -289)
+(defconst stone-thrower-line -288)
+
+(defconst cavalry-line -295)
+
+(defconst elephant-line -292)
+(defconst chariot-line -291)
+(defconst hoplite-line -290)
+
+(defconst ballista-line -289)
+(defconst stone-thrower-line -288)
+
+(defconst cavalry-line -295)
+(defconst scout-ship-line -285)
+(defconst catapult-trireme-line -284)
+
+(defconst ri-woodworking 107)
+(defconst ri-domestication 81)
+(defconst ri-wheel 28)
+(defconst ri-plow 31)
+(defconst ri-nobility 34)
+(defconst ri-craftmanship 110)
+
+(defconst ri-short-sword 64)
+(defconst ri-broad-sword 65)
+(defconst ri-long-sword 66)
+(defconst ri-legion 77)
+
+(defconst ri-heavy-horse-archer 38)
+(defconst ri-improved-bowman 56)
+(defconst ri-composite-bowman 57)
+
+(defconst ri-helepolis 27)
+(defconst ri-catapult 54)
+(defconst ri-heavy-catapult 36)
+
+(defconst ri-scythe-chariot 126)
+(defconst ri-heavy-cavalry 71)
+(defconst ri-cataphract 78)
+(defconst ri-heavy-camel-rider 144)
+
+(defconst ri-armored-elephant 125)
+
+(defconst ri-phalanx 73)
+(defconst ri-centurion 79)
+
+(defconst ri-leather-armor-inf 40)
+(defconst ri-leather-armor-arch 41)
+(defconst ri-leather-armor-cav 42)
+(defconst ri-scale-armor-inf 43)
+(defconst ri-scale-armor-arch 44)
+(defconst ri-scale-armor-cav 45)
+(defconst ri-toolworking 46)
+(defconst ri-bronze-shield 47)
+(defconst ri-chain-mail-inf 48)
+(defconst ri-chain-mail-arch 49)
+(defconst ri-chain-mail-cav 50)
+(defconst ri-metalworking 51)
+(defconst ri-metallurgy 52)
+
+(defconst ri-small-wall 11)
+(defconst ri-sentry-tower 12)
+(defconst ri-medium-wall 13)
+(defconst ri-fortified-wall 14)
+(defconst ri-guard-tower 15)
+(defconst ri-watch-tower 16)
+(defconst ri-ballista-tower 2)
+
+(defconst ri-artisanship 32)
+(defconst ri-coinage 30)
+(defconst ri-gold-mining 108)
+(defconst ri-stone-mining 109)
+(defconst ri-siegecraft 111)
+(defconst ri-irrigation 80)
+
+(defconst ri-aristocracy 113)
+(defconst ri-writing 19)
+(defconst ri-ballistics 106)
+(defconst ri-architecture 112)
+(defconst ri-alchemy 37)
+(defconst ri-engineering 35)
+(defconst ri-logistics 121)
+
+(defconst ri-afterlife 18)
+(defconst ri-monotheism 19)
+(defconst ri-fanaticism 20)
+(defconst ri-mysticism 21)
+(defconst ri-astrology 22)
+(defconst ri-zealotry 23)
+(defconst ri-polytheism 24)
+(defconst ri-medicine 119)
+(defconst ri-theocracy 120)
+(defconst ri-sacrifice 120);not in the game but if it is it will have this ID probably
+
+(defconst ri-juggernaught 25)
+(defconst ri-galley 5)
+(defconst ri-trireme 7)
+(defconst ri-catapult-trireme 9)
+(defconst ri-fishing-boat 4)
+(defconst ri-trade-boat 6)
+
+(defconst ri-heavy-slinger 139)
+(defconst ri-battle-axe 63)
+(defconst ri-bronze-axe 140)
+(defconst ri-heavy-axe 141)
+(defconst ri-horseman 142)
+(defconst ri-elite-horseman 143)
+(defconst ri-heavy-camel-rider 144)
+(defconst ri-saddles 145)
+(defconst ri-explorers 146)
+(defconst ri-lead-ammunition 147)
+(defconst ri-night-patrol 148)
+(defconst ri-ilkum 149)
+(defconst ri-silk 150)
+
+(defconst ri-heavy-transport 8)
+
+(defconst ri-iron-shield 117)
+(defconst ri-tower-shield 122)
+
+(defconst egyptian 1)
+(defconst greek 2)
+(defconst babylonian 3)
+(defconst assyrian 4)
+(defconst minoan 5)
+(defconst hittite 6)
+(defconst phoenician 7)
+(defconst sumerian 8)
+(defconst persian 9)
+(defconst shang 10)
+(defconst yamato 11)
+(defconst choson 12)
+(defconst roman 13)
+(defconst carthage 14)
+(defconst palmyra 15)
+(defconst macedonian 16)
+
+  
+; ============== GROUPS - most of these will work for any file
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-maximum-town-size 25)
+        (set-strategic-number sn-camp-max-distance 30)
+        (set-strategic-number sn-mill-max-distance 30)
+	(set-strategic-number sn-percent-enemy-sighted-response 100)
+	(set-strategic-number sn-enemy-sighted-response-distance 25)
+	(set-strategic-number sn-blot-exploration-map 1)
+	(set-strategic-number sn-number-explore-groups 2)
+	(disable-self)
+)
+
+(defrule
+	(true)
+=>
+	(set-strategic-number sn-minimum-water-body-size-for-dock 3000)
+	(disable-self)
+)
+
+; ============== ATTACK GROUPS - changing percent attack soldiers will make an AI weak or tough
+
+(defrule
+	(current-age == castle)
+	(true)
+=>
+	(set-strategic-number sn-task-ungrouped-soldiers 1)
+	(set-strategic-number sn-percent-attack-soldiers 70)
+	(set-strategic-number sn-number-explore-groups 1)
+	(disable-self)
+)
+
+; ================== RESIGNING - resigns if it can't train villagers
+
+(defrule
+	(building-type-count town-center less-than 1)
+	(unit-type-count-total villager < 2)
+	(not (can-train villager) )
+=>
+	(resign)
+	(disable-self)
+)
+
+
+; ============== VILLAGER ASSIGNMENT - most of these will work for any file
+
+(defrule
+	(game-time < 30)
+=>
+	(set-strategic-number sn-minimum-civilian-explorers 6)
+
+	(set-strategic-number sn-cap-civilian-explorers 6)
+	(set-strategic-number sn-cap-civilian-builders 0)
+	(set-strategic-number sn-cap-civilian-gatherers 0)
+
+	(set-strategic-number sn-percent-civilian-explorers 100)
+	(set-strategic-number sn-percent-civilian-builders 0)
+	(set-strategic-number sn-percent-civilian-gatherers 0)
+
+	(disable-self)
+)
+
+(defrule
+	(game-time > 60)
+	(current-age == dark-age)
+=>
+	(set-strategic-number sn-percent-civilian-explorers 0)
+	(set-strategic-number sn-minimum-civilian-explorers 0)
+	(set-strategic-number sn-percent-civilian-builders 15)
+	(set-strategic-number sn-cap-civilian-builders 6)
+	(set-strategic-number sn-percent-civilian-gatherers 85)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-cap-civilian-gatherers 100)
+	(set-strategic-number sn-food-gatherer-percentage  60)
+	(set-strategic-number sn-gold-gatherer-percentage  0)
+	(set-strategic-number sn-stone-gatherer-percentage 0)
+	(set-strategic-number sn-wood-gatherer-percentage  40)
+	(set-strategic-number sn-maximum-gold-drop-distance 20)
+	(set-strategic-number sn-maximum-stone-drop-distance 20)
+	(set-strategic-number sn-maximum-food-drop-distance 20)
+	(disable-self)
+)
+
+(defrule
+	(game-time > 60)
+	(current-age == feudal-age)
+=>
+	(set-strategic-number sn-percent-civilian-explorers 0)
+	(set-strategic-number sn-minimum-civilian-explorers 0)
+	(set-strategic-number sn-percent-civilian-builders 15)
+	(set-strategic-number sn-cap-civilian-builders 6)
+	(set-strategic-number sn-percent-civilian-gatherers 85)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-cap-civilian-gatherers 100)
+	(set-strategic-number sn-food-gatherer-percentage  45)
+	(set-strategic-number sn-gold-gatherer-percentage  10)
+	(set-strategic-number sn-stone-gatherer-percentage 10)
+	(set-strategic-number sn-wood-gatherer-percentage  35)
+	(set-strategic-number sn-maximum-gold-drop-distance 20)
+	(set-strategic-number sn-maximum-stone-drop-distance 20)
+	(set-strategic-number sn-maximum-food-drop-distance 20)
+	(disable-self)
+)
+
+(defrule
+	(game-time > 30)
+	(or
+		(current-age == castle-age)
+		(current-age == imperial-age)
+	)
+=>
+	(set-strategic-number sn-percent-civilian-explorers 0)
+	(set-strategic-number sn-minimum-civilian-explorers 0)
+	(set-strategic-number sn-percent-civilian-builders 15)
+	(set-strategic-number sn-cap-civilian-builders 6)
+	(set-strategic-number sn-percent-civilian-gatherers 85)
+	(set-strategic-number sn-cap-civilian-explorers 0)
+	(set-strategic-number sn-cap-civilian-gatherers 100)
+	(set-strategic-number sn-food-gatherer-percentage  35)
+	(set-strategic-number sn-gold-gatherer-percentage  25)
+	(set-strategic-number sn-stone-gatherer-percentage 10)
+	(set-strategic-number sn-wood-gatherer-percentage  30)
+	(set-strategic-number sn-maximum-gold-drop-distance 20)
+	(set-strategic-number sn-maximum-stone-drop-distance 20)
+	(set-strategic-number sn-maximum-food-drop-distance 20)
+	(disable-self)
+)
+
+
+; ============== COMPUTER CHEATING - In long scenario games, a CP can run out of resources. This magically gives him more.  Delete if you don't like your AI to cheat.
+
+(defrule
+	(true)
+=>
+	(enable-timer 4 3600)
+	(disable-self)
+)
+
+(defrule
+	(timer-triggered 4)
+=>
+	(cc-add-resource food 700)
+	(cc-add-resource wood 700)
+	(cc-add-resource gold 700)
+	(disable-timer 4)
+	(enable-timer 4 2700)
+)
+
+#load-if-not-defined DIFFICULTY-EASIEST
+#load-if-not-defined DIFFICULTY-EASY
+#load-if-not-defined DIFFICULTY-MODERATE
+
+(defrule
+	(true)
+=>
+	(cc-add-resource wood 500)
+	(cc-add-resource food 500)
+	(cc-add-resource gold 500)
+	(cc-add-resource stone 500)
+	(disable-self)
+)
+
+#end-if
+#end-if
+#end-if
+
+; ============== ATTACKING - The AI will attack once at 1100 seconds and then again every 1400 sec, provided it has enough defense soldiers.
+
+(defrule
+	(game-time > 1100)
+=>
+	(attack-now)
+	(enable-timer 7 1100)
+	(disable-self)
+	(chat-local-to-self "first attack")
+)
+
+(defrule
+	(timer-triggered 7)
+	(defend-soldier-count >= 12)
+=>
+	(attack-now)
+	(disable-timer 7)
+	(enable-timer 7 1400)
+	(chat-local-to-self "other attacks")
+)
+
+(defrule				
+	(taunt-detected any-ally 31)
+	(not (town-under-attack))
+=>
+	(acknowledge-taunt this-any-ally 31)
+	(chat-to-allies "Si señor, ¡los voy a aplastar!")
+	(chat-to-allies "39")
+	(attack-now)
+	(disable-timer 7)
+	(enable-timer 7 1400)
+	(chat-local-to-self "allies attacks")
+)
+
+; ============== BUILD LISTS
+
+(defrule
+	(unit-type-count-total villager less-than 35)
+	(can-train villager)
+=>
+	(train villager)
+	(chat-local-to-self "villager")
+)
+
+(defrule
+	(not (town-under-attack))
+	(unit-type-count-total fishing-ship less-than 3)
+	(can-train fishing-ship)
+=>
+	(train fishing-ship)
+	(chat-local-to-self "fishing ship")
+)
+
+(defrule
+	(cc-players-building-type-count any-ally market >= 1)
+	(unit-type-count-total trade-cart < 5)
+	(can-train trade-cart)
+=>
+	(train trade-cart)
+	(chat-local-to-self "trade-cart")
+)
+
+(defrule
+	(game-time > 2000)
+	(building-type-count-total dock > 1)
+	(cc-players-building-type-count any-ally dock >= 1)
+	(unit-type-count-total trade-cog < 3)
+	(can-train trade-cog)
+=>
+	(train trade-cog)
+)
+
+;maintain housing
+(defrule
+	(housing-headroom less-than 4)
+	(population-headroom greater-than 0)
+	(can-build house)
+=>
+	(build house)
+	(chat-local-to-self "house")
+)
+
+;maintain a town center
+(defrule
+	(game-time greater-than 45)
+	(building-type-count town-center less-than 1)
+	(can-build town-center)
+=>
+	(build town-center)
+)
+
+(defrule
+	(current-age == castle-age)
+	(building-type-count town-center less-than 3)
+	(can-build town-center)
+=>
+	(build town-center)
+)
+
+(defrule
+	(building-type-count-total dock less-than 1)
+	(can-build dock)
+=>
+	(build dock)
+	(chat-local-to-self "dock")
+)
+
+
+(defrule
+	(building-type-count-total barracks less-than 1)
+	(can-build barracks)
+=>
+	(build barracks)
+	(chat-local-to-self "barracks")
+)
+
+(defrule
+	(building-type-count-total archery-range less-than 1)
+	(can-build archery-range)
+=>
+	(build archery-range)
+	(chat-local-to-self "range")
+)
+
+(defrule
+	(building-type-count-total stable less-than 2)
+	(can-build stable)
+=>
+	(build stable)
+	(chat-local-to-self "stable")
+)
+
+(defrule
+	(building-type-count-total blacksmith less-than 1)
+	(can-build blacksmith)
+=>
+	(build blacksmith)
+	(chat-local-to-self "blacksmith")
+)
+
+(defrule
+	(building-type-count-total market less-than 1)
+	(can-build market)
+=>
+	(build market)
+	(chat-local-to-self "market")
+)
+
+(defrule
+	(building-type-count-total university less-than 1)
+	(can-build university)
+=>
+	(build university)
+	(chat-local-to-self " university ")
+)
+
+(defrule
+	(building-type-count-total monastery less-than 1)
+	(can-build monastery)
+=>
+	(build monastery)
+	(chat-local-to-self " monastery ")
+)
+
+(defrule
+	(building-type-count-total castle less-than 3)
+	(can-build castle)
+=>
+	(build castle)
+	(chat-local-to-self "castle")
+)
+
+(defrule
+	(building-type-count-total siege-workshop less-than 1)
+	(can-build siege-workshop)
+=>
+	(build siege-workshop)
+	(chat-local-to-self "siege workshop")
+)
+
+(defrule
+	(building-type-count-total farm less-than 4)
+	(can-build farm)
+=>
+	(build farm)
+)
+
+(defrule
+	(food-amount less-than 100)
+	(building-type-count-total farm less-than 12)
+	(can-build farm)
+=>
+	(build farm)
+)
+
+(defrule
+	(resource-found wood)
+	(building-type-count-total lumber-camp < 5)
+	(dropsite-min-distance wood > 5)
+	(can-build lumber-camp)
+=>
+	(build lumber-camp)
+	(chat-local-to-self "wood place")
+)
+
+(defrule
+	(resource-found gold)
+	(building-type-count-total lumber-camp < 5)
+	(dropsite-min-distance gold > 7)
+	(can-build lumber-camp)
+=>
+	(build lumber-camp)
+	(chat-local-to-self "gold place")
+)
+
+(defrule
+	(resource-found stone)
+	(building-type-count-total mining-camp < 5)
+	(dropsite-min-distance stone > 7)
+	(can-build lumber-camp)
+=>
+	(build lumber-camp)
+	(chat-local-to-self "rock place")
+)
+
+(defrule
+	(building-type-count-total mill less-than 1)
+=>
+	(build mill)
+	(chat-local-to-self "mill")
+)
+
+(defrule
+	(game-time > 180)
+	(building-type-count-total mill less-than 2)
+=>
+	(build mill)
+	(chat-local-to-self "mill 2")
+	(disable-self)
+)
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;WALL
+
+
+(defrule
+                  (current-age >= feudal-age)
+                  (building-type-count-total wonder >= 1)
+                  (map-size tiny)
+                  (map-size small)
+=>
+                  (enable-wall-placement 1)
+                  (disable-self)
+)
+
+(defrule
+                  (not (map-size tiny) )
+                  (not (map-size small) )
+                  (building-type-count-total wonder >= 1)
+                  (current-age >= feudal-age)
+=>
+                  (enable-wall-placement 2)
+                  (disable-self)
+)
+
+(defrule
+                  (current-age >= feudal-age)
+	(can-build-wall-with-escrow 2 stone-wall-line)
+	(or
+		(can-afford-complete-wall 2 stone-wall-line)
+		(stone-amount > 115)
+	)
+=>
+	
+	(build-wall 2 stone-wall-line)
+)
+
+(defrule
+                  (current-age >= feudal-age)
+	(wall-completed-percentage 2 >= 75)
+	(wall-completed-percentage 2 < 100)
+	(can-build-wall-with-escrow 2 stone-wall-line)
+=>
+	
+	(build-wall 2 stone-wall-line)
+)
+
+(defrule
+                  (current-age >= feudal-age)
+	(building-type-count-total gate-class < 6)
+	(can-build-gate-with-escrow 2)
+=>
+	
+	(build-gate 2)
+)
+
+(defrule
+                  (current-age == feudal-age)
+	(building-type-count-total watch-tower-line < 4)
+                  (building-type-count-total castle >= 0)
+	(can-build watch-tower-line)
+=>
+	(build watch-tower-line)
+	(chat-local-to-self "watch tower")
+)
+
+(defrule
+                  (current-age >= castle-age)
+	(building-type-count-total watch-tower-line < 10)
+                  ;(building-type-count-total castle > 1)
+	(can-build watch-tower-line)
+=>
+	(build watch-tower-line)
+	(chat-local-to-self "watch tower")
+)
+
+(defrule
+                  (current-age >= castle-age)
+            (or
+                  (civ-selected babylonian)
+                  (civ-selected choson)
+            )
+	(building-type-count-total watch-tower-line < 15)
+                  ;(building-type-count-total castle > 1)
+	(can-build watch-tower-line)
+=>
+	(build watch-tower-line)
+	(chat-local-to-self "watch tower")
+)
+
+; ============== MILITARY UNITS
+
+(defrule
+	(unit-type-count-total cavalry-line < 12)
+	(can-train cavalry-line)
+=>
+	(train cavalry-line)
+	(chat-local-to-self "knight")
+)
+
+(defrule
+	(current-age <= castle-age)
+	(unit-type-count-total clubman-line < 10)
+	(can-train clubman-line)
+=>
+	(train clubman-line)
+	(chat-local-to-self "infantry")
+)
+
+(defrule
+	(unit-type-count-total swordsman-line < 20)
+	(can-train swordsman-line)
+=>
+	(train swordsman-line)
+	(chat-local-to-self "infantry")
+)
+
+(defrule
+	(unit-type-count-total hoplite-line < 10)
+	(can-train hoplite-line)
+=>
+	(train hoplite-line)
+	(chat-local-to-self "hoplite")
+)
+
+(defrule
+	(unit-type-count-total chariot-archer < 10)
+	(can-train chariot-archer)
+=>
+	(train chariot-archer)
+	(chat-local-to-self "Chariot Archer")
+)
+
+(defrule
+	(unit-type-count-total elephant-archer < 5)
+	(can-train elephant-archer)
+=>
+	(train elephant-archer)
+	(chat-local-to-self "elephant archer")
+)
+
+(defrule
+	(unit-type-count-total elephant-line < 5)
+	(can-train elephant-line)
+=>
+	(train elephant-line)
+	(chat-local-to-self "elephant line")
+)
+
+(defrule
+	(unit-type-count-total scout-cavalry < 1)
+	(can-train scout-cavalry)
+=>
+	(train scout-cavalry)
+	(chat-local-to-self "scout")
+)
+
+(defrule
+	(unit-type-count-total stone-thrower-line < 4)
+	(can-train stone-thrower-line)
+=>
+	(train stone-thrower-line)
+	(chat-local-to-self "trebuchet")
+)
+
+(defrule
+	(unit-type-count-total ballista-line < 10)
+	(can-train ballista-line)
+=>
+	(train ballista-line)
+	(chat-local-to-self "ballista-line")
+)
+
+(defrule
+	(difficulty == moderate)
+	(unit-type-count-total monk < 2)
+	(can-train monk)
+=>
+	(train monk)
+	(chat-local-to-self "monk")
+)
+
+(defrule
+	(difficulty == hard)
+	(unit-type-count-total monk < 4)
+	(can-train monk)
+=>
+	(train monk)
+	(chat-local-to-self "monk")
+)
+
+(defrule
+	(difficulty == hardest)
+	(unit-type-count-total monk < 6)
+	(can-train monk)
+=>
+	(train monk)
+	(chat-local-to-self "monk")
+)
+
+(defrule
+	(unit-type-count-total scout-ship-line < 10)
+	(can-train scout-ship-line)
+=>
+	(train scout-ship-line)
+	(chat-local-to-self "galley-line")
+)
+
+(defrule
+	(unit-type-count-total fire-galley < 3)
+	(can-train fire-galley)
+=>
+	(train fire-galley)
+	(chat-local-to-self "fire-ship-line")
+)
+
+(defrule
+	(unit-type-count-total catapult-trireme-line < 3)
+	(can-train catapult-trireme-line)
+=>
+	(train catapult-trireme-line)
+	(chat-local-to-self "cannon-galleon-line")
+)
+
+(defrule
+	(not (town-under-attack))
+	(unit-type-count-total transport-ship < 2)
+	(can-train transport-ship)
+=>
+	(train transport-ship)
+	(chat-local-to-self "transport-ship")
+)
+
+; ============== ADVANCING IN AGE
+
+; Dark to Feudal
+
+(defrule
+	(unit-type-count-total villager > 10)
+	(current-age == dark-age)
+=>
+	(set-goal 16 96)
+	(disable-self)
+)
+
+(defrule
+	(goal 16 96)
+	(can-research-with-escrow feudal-age)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research feudal-age)
+	(chat-local-to-self "rising to feudal")
+	(set-goal 16 0)
+)
+
+; Feudal to Castle
+
+(defrule
+	(unit-type-count-total villager > 20)
+	(current-age == feudal-age)
+=>
+	(set-goal 16 98)
+	(disable-self)
+)
+
+(defrule
+(goal 16 98)
+	(wood-amount greater-than 600)
+	(can-sell-commodity wood)
+=>
+	(chat-local-to-self "selling wood for castle gold")
+	(sell-commodity wood)
+)
+
+(defrule
+(goal 16 98)
+	(stone-amount greater-than 500)
+	(commodity-selling-price stone greater-than 50)
+	(can-sell-commodity stone)
+=>
+	(chat-local-to-self "selling stone for castle gold")
+	(sell-commodity stone)
+)
+
+(defrule
+(goal 16 98)
+	(food-amount greater-or-equal 1100)
+	(can-sell-commodity food)
+=>
+	(chat-local-to-self "selling food for castle gold")
+	(sell-commodity food)
+)
+
+;getting needed food
+(defrule
+(goal 16 98)
+	(gold-amount greater-or-equal 1000)
+	(commodity-buying-price food less-than 200)
+	(can-buy-commodity food)
+=>
+	(chat-local-to-self "buying castle food")
+	(buy-commodity food)
+)
+
+; advance to castle age if possible.
+(defrule
+	(goal 16 98)
+	(can-research-with-escrow castle-age)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research castle-age)
+	(chat-local-to-self "rising to castle")
+	(set-goal 16 0)
+)
+
+; Castle to Imperial
+
+(defrule
+	(unit-type-count-total villager > 25)
+	(current-age == castle-age)
+=>
+	(set-goal 16 99)
+	(disable-self)
+)
+
+(defrule
+(goal 16 99)
+	(wood-amount greater-than 600)
+	(can-sell-commodity wood)
+=>
+	(chat-local-to-self "selling wood for imperial gold")
+	(sell-commodity wood)
+)
+
+(defrule
+(goal 16 99)
+	(stone-amount greater-than 500)
+	(commodity-selling-price stone greater-than 50)
+	(can-sell-commodity stone)
+=>
+	(chat-local-to-self "selling stone for imperial gold")
+	(sell-commodity stone)
+)
+
+(defrule
+(goal 16 99)
+	(food-amount greater-or-equal 1100)
+	(can-sell-commodity food)
+=>
+	(chat-local-to-self "selling food for imperial gold")
+	(sell-commodity food)
+)
+
+;getting needed food
+(defrule
+(goal 16 99)
+	(gold-amount greater-or-equal 1000)
+	(commodity-buying-price food less-than 200)
+	(can-buy-commodity food)
+=>
+	(chat-local-to-self "buying imperial food")
+	(buy-commodity food)
+)
+
+; advance to imperial age if possible.
+(defrule
+	(goal 16 99)
+	(can-research-with-escrow imperial-age)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research imperial-age)
+	(chat-local-to-self "rising to imperial")
+	(set-goal 16 0)
+)
+
+; ========================== UPGRADES - I usually use the same rules for upgrades for all civs.  If the AI has a certain number of units, it tries to upgrade them. 
+
+; problem with escrow - give up
+
+(defrule
+	(or
+		(or
+			(escrow-amount wood > 2000)
+			(escrow-amount food > 2000)
+		)
+		(or
+			(escrow-amount gold > 3000)
+			(escrow-amount stone > 3000)
+		)
+	)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(set-goal 16 0)
+)
+
+
+; ////////////////////////////////////////////////////
+
+; sets initial goal for escrow to make sure there are villagers
+
+(defrule
+	(true)
+=>
+	(set-goal 16 50)
+	(disable-self)
+)
+
+(defrule
+	(unit-type-count villager >= 5)
+=>
+	(set-goal 16 0)
+	(disable-self)
+)
+
+; sets escrow
+
+(defrule
+	(true)
+=>
+	(set-escrow-percentage wood 40)
+	(set-escrow-percentage food 40)
+	(set-escrow-percentage gold 40)
+	(set-escrow-percentage stone 40)
+)
+
+; /////////////////////////////////////////////////////
+;UNIT UPGRADES
+
+(defrule
+	(goal 16 0)
+	(unit-type-count clubman-line > 4)
+	(can-research-with-escrow ri-battle-axe)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-battle-axe)
+	(chat-local-to-self "research man-at-arms")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count swordsman-line > 6)
+	(can-research-with-escrow ri-broad-sword)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+      (research ri-broad-sword)
+	(chat-local-to-self "research long swordsman ")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count swordsman-line > 6)
+	(can-research-with-escrow ri-long-sword)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+      (research ri-long-sword)
+	(chat-local-to-self "research two-handed-swordsman")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count swordsman-line > 6)
+	(can-research-with-escrow ri-legion)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+      (research ri-legion)
+	(chat-local-to-self "research champion")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total hoplite-line > 3)
+	(can-research-with-escrow ri-phalanx)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-phalanx)
+	(chat-local-to-self "research phalanx")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total hoplite-line  > 6)
+	(can-research-with-escrow ri-centurion)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-centurion)
+	(chat-local-to-self "research centurion")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count stone-thrower-line > 3)
+	(can-research-with-escrow ri-catapult)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+      (research ri-catapult)
+	(chat-local-to-self "research onager")
+)
+
+(defrule
+	(goal 16 0)
+      (unit-type-count stone-thrower-line > 3)
+	(can-research-with-escrow ri-heavy-catapult)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-heavy-catapult)
+	(chat-local-to-self "research siege onager")
+)
+
+(defrule
+	(goal 16 0)
+    (unit-type-count-total cavalry-line > 2)
+	(can-research-with-escrow ri-heavy-cavalry)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-heavy-cavalry)
+	(chat-local-to-self "research heavy cavalry")
+)
+
+(defrule
+	(goal 16 0)
+    (unit-type-count-total cavalry-line > 3)
+	(can-research-with-escrow ri-cataphract)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-cataphract)
+	(chat-local-to-self "research cataphract")
+)
+
+(defrule
+	(goal 16 0)
+    (unit-type-count-total elephant-line > 3)
+	(can-research-with-escrow ri-armored-elephant)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-armored-elephant)
+	(chat-local-to-self "research armored elephant")
+)
+
+(defrule
+	(goal 16 0)
+    (unit-type-count-total chariot > 2)
+	(can-research-with-escrow ri-scythe-chariot)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-scythe-chariot)
+	(chat-local-to-self "research scythe chariot")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count improved-bowman-line > 1)
+	(can-research-with-escrow ri-improved-bowman)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-improved-bowman)
+	(chat-local-to-self "research improved bowman")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count improved-bowman-line > 4)
+	(can-research-with-escrow ri-composite-bowman)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-composite-bowman)
+	(chat-local-to-self "research composite bowman")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count horse-archer-line > 5)
+	(can-research-with-escrow ri-heavy-horse-archer)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-heavy-horse-archer)
+	(chat-local-to-self "research heavy-horse-archer")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count ballista-line > 1)
+	(can-research-with-escrow ri-helepolis)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-helepolis)
+	(chat-local-to-self "research helepolis")
+)
+
+;DOCK UNITS
+(defrule
+	(goal 16 0)
+	(unit-type-count scout-ship-line > 1)
+	(can-research-with-escrow ri-galley)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-galley)
+	(chat-local-to-self "research galley")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count scout-ship-line > 3)
+	(can-research-with-escrow ri-trireme)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-trireme)
+	(chat-local-to-self "research galleon")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count scout-ship-line > 5)
+	(can-research-with-escrow ri-catapult-trireme)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    	(research ri-catapult-trireme)
+	(chat-local-to-self "research catapult-trireme")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(unit-type-count scout-ship-line > 5)
+		(unit-type-count catapult-trireme-line > 1)
+	)
+	(can-research-with-escrow ri-juggernaught)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-juggernaught)
+	(chat-local-to-self "research jugg")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total transport-ship > 3)
+	(can-research-with-escrow ri-heavy-transport)
+=>
+	(up-research 1 c: ri-heavy-transport)
+	(disable-self)
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count fishing-ship > 2)
+	(can-research ri-fishing-boat)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-fishing-boat)
+	(chat-local-to-self "research fishing-boat")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count trade-cog > 2)
+	(can-research ri-trade-boat)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-trade-boat)
+	(chat-local-to-self "research trade-boat")
+)
+
+; ////////////////////////WEAPONS//////////////////
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-toolworking)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+     	(research ri-toolworking)
+	(chat-local-to-self "research toolworking")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-metalworking)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-metalworking)
+	(chat-local-to-self "research metalworking")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-metallurgy)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-metallurgy)
+	(chat-local-to-self "research metallurgy")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(unit-type-count archery-class > 3)
+		(or
+			(unit-type-count cavalry-archer-class > 3)
+			(or
+				(unit-type-count archery-cannon-class > 3)
+				(unit-type-count cavalry-cannon-class > 3)
+			)
+		)
+	)
+	(can-research-with-escrow ri-leather-armor-arch)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-leather-armor-arch)
+	(chat-local-to-self "research leather armor arch")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(unit-type-count archery-class > 3)
+		(or
+			(unit-type-count cavalry-archer-class > 3)
+			(or
+				(unit-type-count archery-cannon-class > 3)
+				(unit-type-count cavalry-cannon-class > 3)
+			)
+		)
+	)
+	(can-research-with-escrow ri-scale-armor-arch)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-scale-armor-arch)
+	(chat-local-to-self "research scale-armor-arch")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(unit-type-count archery-class > 3)
+		(or
+			(unit-type-count cavalry-archer-class > 3)
+			(or
+				(unit-type-count archery-cannon-class > 3)
+				(unit-type-count cavalry-cannon-class > 3)
+			)
+		)
+	)
+	(can-research-with-escrow ri-chain-mail-arch)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-chain-mail-arch)
+	(chat-local-to-self "research ri-chain-mail-arch")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count infantry-class > 3)
+	(can-research-with-escrow ri-scale-armor-inf)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-scale-armor-inf)
+	(chat-local-to-self "research scale-mail inf")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count infantry-class > 3)
+	(can-research-with-escrow ri-chain-mail-inf)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-chain-mail-inf)
+	(chat-local-to-self "research chain-mail inf")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count infantry-class > 1)
+	(can-research-with-escrow ri-leather-armor-inf)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-leather-armor-inf)
+	(chat-local-to-self "research leather armor inf")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total infantry-class > 4)
+	(can-research-with-escrow ri-bronze-shield)
+=>
+	(up-research 1 c: ri-bronze-shield)
+)
+
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total infantry-class > 5)
+	(can-research-with-escrow ri-iron-shield)
+=>
+	(up-research 1 c: ri-iron-shield)
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total infantry-class > 6)
+	(can-research-with-escrow ri-tower-shield)
+=>
+	(up-research 1 c: ri-tower-shield)
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count cavalry-class > 3)
+	(can-research-with-escrow ri-scale-armor-cav)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-scale-armor-cav)
+	(chat-local-to-self "research scale cav")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count cavalry-class > 3)
+	(can-research-with-escrow ri-chain-mail-cav)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-chain-mail-cav)
+	(chat-local-to-self "research chain-mail-cav")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count cavalry-class > 3)
+	(can-research-with-escrow ri-leather-armor-cav)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-leather-armor-cav)
+	(chat-local-to-self "research leather armor cav")
+)
+
+; /////////////////////SIEGE RESEARCH ITEMS///////////////////////////
+
+
+;OTHER RESEARCH ITEMS
+
+
+; //////////////////////ECONOMIC////////////////////////
+
+;mining-camp items
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-gold-mining)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-gold-mining)
+	(chat-local-to-self "research gold mining")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-coinage)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-coinage)
+	(chat-local-to-self "research gold shaft mining")
+)
+
+(defrule
+	(goal 16 0)
+	(building-type-count lumber-camp > 1)
+	(can-research-with-escrow ri-stone-mining)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-stone-mining)
+	(chat-local-to-self "research stone mining")
+)
+
+(defrule
+	(goal 16 0)
+	(building-type-count lumber-camp > 1)
+	(can-research-with-escrow ri-siegecraft)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-siegecraft)
+	(chat-local-to-self "research stone shaft mining")
+)
+
+;mill items
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-domestication)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-domestication)
+	(chat-local-to-self "research horse collar")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-plow)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-plow)
+	(chat-local-to-self "research heavy plow")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-irrigation)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-irrigation)
+	(chat-local-to-self "research crop rotation")
+)
+
+;saw mill
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-woodworking)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-woodworking)
+	(chat-local-to-self "research double bit axe")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-artisanship)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-artisanship)
+	(chat-local-to-self "research bow saw")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-craftmanship)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-craftmanship)
+	(chat-local-to-self "research 2 man saw")
+)
+
+(defrule
+	(goal 16 0)
+	(building-type-count-total wonder >= 1)
+	(can-research-with-escrow ri-small-wall)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-small-wall)
+	(chat-local-to-self "research wall")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(building-type-count-total gate > 0)
+		(building-type-count-total stone-wall-line > 2)
+	)
+	(can-research-with-escrow ri-medium-wall)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-medium-wall)
+	(chat-local-to-self "research fortifications")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(building-type-count-total gate > 0)
+		(building-type-count-total stone-wall-line > 10)
+	)
+	(can-research-with-escrow ri-fortified-wall)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-fortified-wall)
+	(chat-local-to-self "research fortifications")
+)
+
+;university stuff
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-masonry)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-masonry)
+	(chat-local-to-self "research masonry")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-architecture)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-architecture)
+	(chat-local-to-self "research architecture")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-stonecutting)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-stonecutting)
+	(chat-local-to-self "research stonecutting")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(unit-type-count cavalry-class > 3)
+		(or
+			(unit-type-count cavalry-archer-class > 3)
+			(unit-type-count cavalry-cannon-class > 3)
+		)
+	)
+	(can-research ri-nobility)
+=>
+	(research ri-nobility)
+	(disable-self)
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count infantry-class > 5)
+	(can-research-with-escrow ri-logistics)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-logistics)
+	(chat-local-to-self "research logistics")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count hoplite-line > 4)
+	(can-research-with-escrow ri-aristocracy)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-aristocracy)
+	(chat-local-to-self "research aristocracy")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-silk)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-silk)
+	(chat-local-to-self "research Urvanization")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-conscription)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-conscription)
+	(chat-local-to-self "research conscription")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-ballistics)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+     (research ri-ballistics)
+	(chat-local-to-self "research ballistics")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-engineering)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-engineering)
+	(chat-local-to-self "research engineering")
+)
+
+;market & town center
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-wheel)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-wheel)
+	(chat-local-to-self "research wheelbarrow")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(players-stance any-computer ally)
+		(players-stance any-human ally)
+	)
+	(can-research-with-escrow ri-coinage)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-coinage)
+	(chat-local-to-self "research coinage")
+)
+
+(defrule
+	(goal 16 0)
+	(can-research-with-escrow ri-alchemy)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-alchemy)
+	(chat-local-to-self "research alchemy ")
+)
+
+(defrule
+	(goal 16 0)
+	(or
+		(players-stance any-computer ally)
+		(players-stance any-human ally)
+	)
+	(can-research-with-escrow ri-writing)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-writing)
+	(chat-local-to-self "research Writing ")
+)
+
+; ////////////////////MONK/////////////////
+
+(defrule
+	(goal 16 0)
+    	(cc-players-unit-type-count any-enemy monk > 2)
+	(can-research-with-escrow ri-monotheism)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-monotheism)
+	(chat-local-to-self "research monotheism")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total monk > 2)
+	(can-research-with-escrow ri-afterlife)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-afterlife)
+	(chat-local-to-self "research afterlife")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total monk > 2)
+	(can-research-with-escrow ri-fanaticism)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-fanaticism)
+	(chat-local-to-self "research fanaticism")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total monk > 2)
+	(can-research-with-escrow ri-polytheism)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-polytheism)
+	(chat-local-to-self "research polytheism")
+)
+
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total monk > 2)
+	(can-research-with-escrow ri-mysticism)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-mysticism)
+	(chat-local-to-self "research mysticism")
+)
+
+(defrule
+	(goal 16 0)
+	(unit-type-count-total monk > 3)
+	(can-research-with-escrow ri-astrology)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+	(research ri-astrology)
+	(chat-local-to-self "research astrology")
+)
+
+
+;(defrule
+;	(goal 16 0)
+;	(unit-type-count-total monk > 3)
+;	(can-research-with-escrow ri-sacrifice)
+;=>
+;	(release-escrow wood)
+;	(release-escrow food)
+;	(release-escrow gold)
+;	(release-escrow stone)
+;	(research ri-sacrifice)
+;	(chat-local-to-self "research sacrifice")
+;)
+
+;TOWERS
+
+(defrule
+	(goal 16 0)
+	(food-amount > 100)
+	;(building-type-count-total watch-tower > 1)
+	(can-research-with-escrow ri-watch-tower)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-watch-tower)
+	(chat-local-to-self "research tower")
+)
+
+(defrule
+	(goal 16 0)
+	(building-type-count-total watch-tower > 1)
+	(can-research-with-escrow ri-sentry-tower)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-sentry-tower)
+	(chat-local-to-self "research guard tower")
+)
+
+(defrule
+	(goal 16 0)
+	(building-type-count-total watch-tower > 1)
+	(can-research-with-escrow ri-guard-tower)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+    (research ri-guard-tower)
+	(chat-local-to-self "research keep")
+)
+
+(defrule
+	(goal 16 0)
+	(building-type-count university > 0)
+	(building-type-count-total watch-tower-line > 3)
+	(research-available ri-ballista-tower)
+=>
+	(release-escrow wood)
+	(release-escrow food)
+	(release-escrow gold)
+	(release-escrow stone)
+     (research ri-ballista-tower)
+	(chat-local-to-self "research bombard-tower")
+)
+
+
+
+; ================ MARKET - just buys and sells when the price is right and stockpile low
+
+; ///////////////////////// FEUDAL
+
+(defrule
+	(current-age == feudal-age)
+	(gold-amount >= 500)
+	(wood-amount <= 100)
+	(commodity-buying-price wood <= 100)
+	(can-buy-commodity wood)
+=>
+	(chat-local-to-self "Wood panic")
+	(buy-commodity wood)
+)
+
+(defrule
+	(current-age == feudal-age)
+	(gold-amount >= 500)
+	(food-amount <= 100)
+	(commodity-buying-price food <= 100)
+	(can-buy-commodity food)
+=>
+	(chat-local-to-self "Food panic")
+	(buy-commodity food)
+)
+
+(defrule
+	(current-age == feudal-age)
+	(gold-amount >= 600)
+	(stone-amount <= 100)
+	(commodity-buying-price stone <= 200)
+	(can-buy-commodity stone)
+=>
+	(chat-local-to-self "need stone")
+	(buy-commodity stone)
+)
+
+(defrule
+	(current-age == feudal-age)
+	(wood-amount >= 500)
+	(or
+		(gold-amount < 100)
+		(food-amount < 100)
+	)
+	(commodity-selling-price wood >= 50)
+	(can-sell-commodity wood)
+=>
+	(chat-local-to-self "Gold panic; sell wood")
+	(sell-commodity wood)
+)
+
+(defrule
+	(current-age == feudal-age)
+	(food-amount >= 1000)
+	(or
+		(gold-amount < 100)
+		(wood-amount < 100)
+	)
+	(can-sell-commodity food)
+=>
+	(chat-local-to-self "excess food")
+	(sell-commodity food)
+)
+
+(defrule
+	(current-age == feudal-age)
+	(stone-amount >= 1000)
+	(or
+		(gold-amount < 100)
+		(wood-amount < 100)
+	)
+	(can-sell-commodity stone)
+=>
+	(chat-local-to-self "excess stone")
+	(sell-commodity stone)
+)
+
+;****************************CASTLE
+(defrule
+	(current-age == castle-age)
+	(gold-amount >= 1000)
+	(wood-amount <= 200)
+	(commodity-buying-price wood <= 100)
+	(can-buy-commodity wood)
+=>
+	(chat-local-to-self "Wood panic")
+	(buy-commodity wood)
+)
+
+(defrule
+	(current-age == castle-age)
+	(gold-amount >= 500)
+	(wood-amount <= 100)
+	(can-buy-commodity wood)
+=>
+	(chat-local-to-self "Wood panic")
+	(buy-commodity wood)
+)
+
+(defrule
+	(current-age == castle-age)
+	(gold-amount >= 1000)
+	(food-amount <= 200)
+	(commodity-buying-price food <= 100)
+	(can-buy-commodity food)
+=>
+	(chat-local-to-self "Food panic")
+	(buy-commodity food)
+)
+
+(defrule
+	(current-age == castle-age)
+	(gold-amount >= 500)
+	(food-amount <= 100)
+	(can-buy-commodity food)
+=>
+	(chat-local-to-self "Food panic")
+	(buy-commodity food)
+)
+
+(defrule
+	(current-age == castle-age)
+	(gold-amount >= 1200)
+	(stone-amount <= 200)
+	(commodity-buying-price stone <= 200)
+	(can-buy-commodity stone)
+=>
+	(chat-local-to-self "need stone")
+	(buy-commodity stone)
+)
+
+(defrule
+	(current-age == castle-age)
+	(wood-amount >= 1000)
+	(or
+		(gold-amount < 200)
+		(food-amount < 200)
+	)
+	(commodity-selling-price wood >= 25)
+	(can-sell-commodity wood)
+=>
+	(chat-local-to-self "Gold panic; sell wood")
+	(sell-commodity wood)
+)
+
+(defrule
+	(current-age == castle-age)
+	(food-amount >= 1200)
+	(or
+		(gold-amount < 200)
+		(wood-amount < 200)
+	)
+	(can-sell-commodity food)
+=>
+	(chat-local-to-self "excess food")
+	(sell-commodity food)
+)
+
+(defrule
+	(current-age == castle-age)
+	(stone-amount >= 1000)
+	(or
+		(gold-amount < 200)
+		(wood-amount < 200)
+	)
+	(can-sell-commodity stone)
+=>
+	(chat-local-to-self "excess stone")
+	(sell-commodity stone)
+)
+
+;imperial age
+
+(defrule
+	(gold-amount >= 1500)
+	(wood-amount <= 200)
+	(can-buy-commodity wood)
+=>
+	(chat-local-to-self "Wood panic")
+	(buy-commodity wood)
+)
+
+(defrule
+	(gold-amount >= 1500)
+	(food-amount <= 200)
+	(can-buy-commodity food)
+=>
+	(chat-local-to-self "Food panic")
+	(buy-commodity food)
+)
+
+(defrule
+	(gold-amount >= 1500)
+	(stone-amount <= 200)
+	(can-buy-commodity stone)
+=>
+	(chat-local-to-self "need stone")
+	(buy-commodity stone)
+)
+
+(defrule
+	(wood-amount >= 1500)
+	(or
+		(gold-amount < 200)
+		(food-amount < 200)
+	)
+	(can-sell-commodity wood)
+=>
+	(chat-local-to-self "Gold panic; sell wood")
+	(sell-commodity wood)
+)
+
+(defrule
+	(food-amount >= 1500)
+	(or
+		(gold-amount < 200)
+		(wood-amount < 200)
+	)
+	(can-sell-commodity food)
+=>
+	(chat-local-to-self "excess food")
+	(sell-commodity food)
+)
+
+(defrule
+	(stone-amount >= 1500)
+	(or
+		(or
+			(gold-amount < 200)
+			(wood-amount < 200)
+		)
+		(food-amount < 200)
+	)
+	(can-sell-commodity stone)
+=>
+	(chat-local-to-self "excess stone")
+	(sell-commodity stone)
+)
+
+
